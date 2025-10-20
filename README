@@ -1,0 +1,30 @@
+# bunny.net IP Whitelist Generator
+
+A PHP command-line tool that generates an Apache 2.4 .htaccess file containing IP whitelist rules for bunny.net CDN edge servers.
+
+## Purpose
+
+This tool automatically fetches both IPv4 and IPv6 addresses of bunny.net edge servers and creates appropriate Apache 2.4 access rules. It helps to ensure that only legitimate bunny.net CDN servers can access your origin server.
+
+For more information about bunny.net PoP servers, see: https://support.bunny.net/hc/en-us/articles/115003578911-How-to-detect-when-BunnyCDN-PoP-servers-are-accessing-your-backend
+
+## Usage
+
+1. Place the PHP script in your web root directory
+2. Run from command line: `php bunny_net_ip_whitelist_generator.php`
+3. The script will:
+   - Create a backup of your existing .htaccess
+   - Fetch current bunny.net IP addresses
+   - Generate a new .htaccess with the whitelist rules
+
+## Features
+
+- Automatic fetching of current bunny.net edge server IPs
+- Support for both IPv4 and IPv6 addresses
+- Automatic backup creation
+- Error handling with backup restoration
+- Apache 2.4 compatible configuration
+
+## Note
+
+This is not an official bunny.net tool. It was developed for internal use and is shared as-is without any warranty.
